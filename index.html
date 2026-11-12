@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caos de Conversiones (moderno)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f7; --bg2:#e4e8f2; --surface:#ffffff; --surface2:#f3f5fa; --ink:#121826; --muted:#667085; --soft:#dfe3ec;
+  --len:#5b6cff; --mass:#ff7a59; --vol:#13b5c1; --accent:#5b6cff; --accent-ink:#ffffff;
+  --ok:#0f9f6e; --okbg:#e6f7f0; --bad:#e5484d; --badbg:#fdecec; --warn:#c2620a;
+  --shadow:0 1px 2px rgba(18,24,38,.06),0 10px 30px -12px rgba(18,24,38,.18);
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --bg:#0c1120; --bg2:#121a2e; --surface:#151d31; --surface2:#1c2540; --ink:#eef2fb; --muted:#97a1b8; --soft:#26304a;
+    --len:#8592ff; --mass:#ff9478; --vol:#36d0da; --accent:#8592ff; --accent-ink:#0c1120;
+    --ok:#3ddc97; --okbg:#10291f; --bad:#ff7b7f; --badbg:#2e1519; --warn:#ffb056;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+    --bg:#0c1120; --bg2:#121a2e; --surface:#151d31; --surface2:#1c2540; --ink:#eef2fb; --muted:#97a1b8; --soft:#26304a;
+    --len:#8592ff; --mass:#ff9478; --vol:#36d0da; --accent:#8592ff; --accent-ink:#0c1120;
+    --ok:#3ddc97; --okbg:#10291f; --bad:#ff7b7f; --badbg:#2e1519; --warn:#ffb056;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:var(--body);color:var(--ink);font-size:16px;line-height:1.5;
+  background:radial-gradient(1200px 600px at 85% -10%,color-mix(in srgb,var(--len) 14%,transparent),transparent 60%),
+             radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--vol) 12%,transparent),transparent 60%),var(--bg);
+  background-attachment:fixed;}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.top{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px clamp(14px,3vw,28px) 4px}
+.logo{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.logo .mark{width:38px;height:38px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:7px;background:var(--surface);box-shadow:var(--shadow)}
+.logo .mark i{border-radius:3px}
+.logo small{display:block;font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted);letter-spacing:0}
+.topbtns{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--soft);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--ink);transition:border-color .15s}
+.chip:hover{border-color:var(--accent)}
+
+main{max-width:1160px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 48px}
+
+.setup{max-width:560px;margin:10px auto 0;background:var(--surface);border:1px solid var(--soft);border-radius:24px;padding:28px clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.setup h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:28px;margin:0 0 4px}
+.setup p.lead{margin:0 0 8px;color:var(--muted)}
+.q{font-weight:800;font-size:14px;color:var(--muted);margin:22px 0 8px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:14px}
+.seg button{flex:1;padding:10px 0;border:0;border-radius:10px;background:transparent;font-family:var(--display);font-weight:700;font-size:18px;color:var(--muted);transition:background .15s,color .15s}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(18,24,38,.12)}
+.seg.txt button{font-family:var(--body);font-weight:800;font-size:15px;padding:10px 6px}
+.namerow{display:flex;align-items:center;gap:10px;margin:8px 0}
+.namerow input{flex:1;font:inherit;font-weight:700;padding:11px 14px;border:1px solid var(--soft);border-radius:12px;background:var(--surface2);color:var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.tog{display:flex;gap:12px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.tog input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:none}
+.tog.locked{opacity:.6;cursor:default}
+.note{color:var(--muted);font-size:14px;margin:2px 0 0 30px}
+.go{display:block;width:100%;margin-top:26px;padding:15px;border:0;border-radius:16px;background:var(--ink);color:var(--surface);font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em;transition:transform .12s}
+.go:hover{transform:translateY(-1px)}
+.go:active{transform:translateY(1px)}
+
+.game{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media (max-width:840px){.game{grid-template-columns:1fr}}
+
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.2vw,12px);width:100%;max-width:580px;margin:0 auto;
+  padding:clamp(8px,1.4vw,14px);background:color-mix(in srgb,var(--surface) 55%,transparent);border:1px solid var(--soft);border-radius:28px;backdrop-filter:blur(8px)}
+.cell{aspect-ratio:1;border:1px solid var(--soft);border-radius:clamp(12px,2vw,20px);background:var(--surface);position:relative;
+  display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(22px,5vw,40px);line-height:1;box-shadow:0 1px 2px rgba(18,24,38,.05);
+  transition:background-color .25s,opacity .2s,transform .15s,box-shadow .2s}
+.cell .fam{position:absolute;top:8px;left:10px;font-size:clamp(11px,1.8vw,14px);opacity:.75}
+.cell .bar{position:absolute;left:50%;bottom:clamp(8px,1.4vw,12px);width:22%;height:4px;border-radius:4px;transform:translateX(-50%)}
+.cell.len .bar{background:var(--len)} .cell.mass .bar{background:var(--mass)} .cell.vol .bar{background:var(--vol)}
+.cell.owned{color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.cell.owned .bar{background:rgba(255,255,255,.6)}
+.cell .badge{position:absolute;top:8px;right:8px;font-family:var(--body);font-weight:800;font-size:clamp(10px,1.6vw,12px);
+  background:rgba(255,255,255,.25);color:#fff;border-radius:999px;min-width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center}
+.cell.locked{background:transparent;border-style:dashed;color:var(--muted);box-shadow:none}
+.cell .lockmark{position:absolute;bottom:clamp(16px,2.6vw,22px);font-family:var(--body);font-weight:700;font-size:clamp(9px,1.4vw,11px);letter-spacing:.01em}
+.cell.locked .bar{display:none}
+.board.picking .cell.dim{opacity:.25}
+.board.picking .cell.pick{box-shadow:0 0 0 2px var(--accent),0 10px 24px -12px var(--accent)}
+.board.picking .cell.pick:hover{transform:translateY(-3px)}
+.cell.sel{box-shadow:0 0 0 3px var(--accent),0 0 0 8px color-mix(in srgb,var(--accent) 22%,transparent)!important;transform:translateY(-3px)}
+.cell.win{animation:glow 1.1s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translateY(-4px);box-shadow:0 0 0 3px #fff,0 16px 30px -10px rgba(0,0,0,.5)}}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-weight:700;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:4px;border-radius:4px;display:inline-block}
+
+.panel{display:flex;flex-direction:column;gap:14px}
+.turn{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.turn .dot{width:12px;height:12px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,transparent)}
+.box{background:var(--surface);border:1px solid var(--soft);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+
+.cardzone{display:flex;justify-content:center;perspective:1000px;min-height:268px;align-items:center}
+.card{width:200px;height:252px;position:relative}
+.card .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.9,.25,1.15)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--soft);box-shadow:0 24px 40px -22px rgba(18,24,38,.45)}
+.face.back{transform:rotateY(180deg)}
+.front{background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 16%,var(--surface)),var(--surface) 70%)}
+.front .icon{flex:0 0 42%;display:flex;align-items:center;justify-content:center;font-size:46px}
+.front .val{flex:1;display:flex;align-items:flex-start;justify-content:center;font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:34px;padding:0 10px;text-align:center}
+.back .lg{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.02em;color:var(--muted);text-align:center;padding:16px 8px 4px;line-height:1.2}
+.back .lg br{display:none}
+.back ul{list-style:none;margin:0;padding:8px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1}
+.back li{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:20px;text-align:center;border-radius:10px;padding:5px 6px;background:var(--surface2)}
+.back li.target{background:var(--accent);color:var(--accent-ink)}
+.deck{width:200px;height:252px;border:0;border-radius:22px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  background:linear-gradient(145deg,var(--len),color-mix(in srgb,var(--len) 55%,var(--vol)) 55%,var(--vol));
+  box-shadow:0 24px 40px -20px color-mix(in srgb,var(--len) 70%,transparent),8px 8px 0 -2px color-mix(in srgb,var(--surface) 80%,transparent),16px 16px 0 -4px color-mix(in srgb,var(--surface) 55%,transparent);
+  transition:transform .2s}
+.deck:hover{transform:translateY(-4px) rotate(-1deg)}
+.deck .lg{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.deck .cta{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;backdrop-filter:blur(4px)}
+.deck.wait{cursor:default;filter:saturate(.6)}
+.deck.wait:hover{transform:none}
+.pop{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:translateY(16px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+.prompt{font-size:16px;margin:0 0 12px;color:var(--muted);font-weight:600}
+.prompt b{font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink)}
+.ansrow{display:flex;gap:8px;align-items:center}
+.ansrow input{flex:1;min-width:0;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.02em;padding:10px 14px;border:1px solid var(--soft);border-radius:14px;background:var(--surface2);color:var(--ink)}
+.ansrow input:focus{border-color:var(--accent)}
+.ansrow input[readonly]{opacity:.85}
+.ansrow .u{font-family:var(--display);font-weight:700;font-size:22px;color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--accent);color:var(--accent-ink);transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--soft);font-weight:700}
+.btn.wide{width:100%;margin-top:14px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.steal{margin:10px 0 0;font-weight:700;color:var(--warn)}
+.err{color:var(--bad);font-weight:700;margin:8px 0 0;min-height:1.2em;font-size:14px}
+.verdict{border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px}
+.verdict.ok{background:var(--okbg);color:var(--ok)}
+.verdict.bad{background:var(--badbg);color:var(--bad)}
+.verdict .big{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24px;margin-top:4px;color:var(--ink)}
+.thinking::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+.scores{display:grid;gap:4px}
+.score{display:flex;align-items:center;gap:10px;font-weight:700;padding:8px 10px;border-radius:12px}
+.score.cur{background:var(--surface2)}
+.score .n{margin-left:auto;font-family:var(--display);font-weight:800;font-size:20px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:13px;margin-top:10px;padding:10px 10px 0;border-top:1px solid var(--soft)}
+details{font-size:14px;padding:0 4px}
+details summary{font-weight:700;cursor:pointer;color:var(--muted)}
+details ol{margin:8px 0 0;padding-left:22px;max-height:180px;overflow:auto}
+
+.winbox{text-align:center;padding:26px 18px}
+.winbox .trophy{font-size:52px;line-height:1}
+.winbox h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:28px;margin:10px 0 4px}
+.winbox p{margin:0;font-weight:600;color:var(--muted)}
+
+.scrim{position:fixed;inset:0;background:rgba(8,12,24,.5);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--soft);border-radius:24px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:26px 28px;box-shadow:var(--shadow)}
+.modal h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24px;margin:0 0 10px}
+.modal h3{margin:18px 0 6px;font-size:16px}
+.modal ol,.modal ul{padding-left:22px;margin:0}
+.modal li{margin:5px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.facts div{font-family:var(--display);font-weight:700;font-size:17px;background:var(--surface2);border-radius:12px;padding:10px 12px;border-left:4px solid var(--len)}
+.facts div.m{border-left-color:var(--mass)} .facts div.v{border-left-color:var(--vol)}
+.hint{color:var(--muted);margin-top:14px}
+.lang{display:flex;padding:3px;background:var(--surface);border:1px solid var(--soft);border-radius:999px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--muted)}
+.lang button.on{background:var(--ink);color:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="logo"><span class="mark" aria-hidden="true"><i style="background:var(--len)"></i><i style="background:var(--mass)"></i><i style="background:var(--vol)"></i><i style="background:var(--soft)"></i></span><span>Caos de Conversiones<small id="tagline"></small></span></h1>
+  <div class="topbtns" id="topbtns"></div>
+</header>
+<main id="app"></main>
+<div id="modalroot"></div>
+
+<script>
+const FAM={mm:'len',cm:'len',m:'len',km:'len',mg:'mass',g:'mass',kg:'mass',mL:'vol',L:'vol'};
+const FACT={mm:1000,cm:100,m:1,km:0.001,mg:1000,g:1,kg:0.001,mL:1000,L:1};
+// Same squares as the printed board, with m→cm, g→mg, L→mL. Shuffled each game.
+const BOARD_SET=['cm','cm','cm','km','km','mm','mm','mg','mg','mg','kg','kg','kg','mL','mL','mL'];
+let BOARD=BOARD_SET.slice();
+const FAMS={
+  len:{icon:'📏',base:'m',units:['mm','cm','m','km']},
+  mass:{icon:'⚖️',base:'g',units:['mg','g','kg']},
+  vol:{icon:'💧',base:'L',units:['mL','L']}
+};
+const CARDS=[
+  ...[5,8.6,12,25.9,50,120,531,880,1500].map(v=>({v,fam:'len'})),
+  ...[4,5.2,10.4,23,50,120.1,500,3230].map(v=>({v,fam:'mass'})),
+  ...[0.25,0.504,0.75,1,1.5,2.84,3.42].map(v=>({v,fam:'vol'}))
+];
+const LINES=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+const COLORS=['#f43f5e','#6366f1','#10b981','#d97706'];
+const DIFF={facil:{acc:.6,smart:0},medio:{acc:.78,smart:.65},dificil:{acc:.92,smart:1}};
+
+const I18N={
+es:{
+  tagline:'Conversiones métricas para 5.º grado',rules:'Reglas',help:'Tabla de ayuda',newGame:'Nuevo juego',langAria:'Idioma',
+  setupTitle:'Preparación',lead:'Toma una carta, conviértela a la unidad de un espacio y reclama el tablero. El tablero cambia en cada partida.',
+  howPlay:'¿Cómo quieres jugar?',modeMulti:'👥 Jugadores',modeCpu:'🤖 Contra la computadora',yourName:'Tu nombre',
+  difficulty:'Dificultad',diffs:{facil:'Fácil',medio:'Medio',dificil:'Difícil'},
+  cpuNote:'La computadora también se equivoca a veces. ¡Revisa sus respuestas!',
+  howMany:'¿Cuántos jugadores o equipos?',names:'Nombres',team:n=>'Equipo '+n,player:'Jugador',computer:'Computadora',nameAria:n=>'Nombre del jugador '+n,
+  winWays:'Maneras de ganar',types:{clasica:'Victoria Clásica',dominio:'Victoria Dominio',final:'Victoria Final'},
+  typeDesc:{clasica:'cuatro cajas en una línea (fila, columna o diagonal)',dominio:'todas las cajas de una familia (longitud, masa o volumen)',final:'si se acaban las cartas, gana quien tenga más cajas'},
+  options:'Opciones',helpOpt:'Mostrar el botón de tabla de ayuda durante el juego',go:'¡A jugar!',
+  fam:{len:'Longitud',mass:'Masa',vol:'Volumen'},
+  turnOf:n=>'Turno de '+n,cpuTurn:'🤖 Turno de la computadora',drawCard:'Toma una carta',drawAria:'Tomar una carta',thinking:'🤖 Pensando…',
+  tapDeck:'Toca el mazo para tomar una carta.',cpuDrawing:'La computadora está tomando una carta',cpuChoosing:'La computadora está eligiendo un espacio',
+  chooseSpace:(f,i)=>`Elige un espacio de <b>${f.toLowerCase()}</b> ${i} en el tablero.`,noSpaces:'No hay espacios disponibles para esta carta.',
+  pass:'Pasar turno',convert:(v,u)=>`Convierte <b>${v}</b> a <b>${u}</b>:`,cpuConvert:(v,u)=>`La computadora convierte <b>${v}</b> a <b>${u}</b>:`,
+  answerIn:u=>'Respuesta en '+u,check:'Verificar',ownedBy:n=>`⚡ Este espacio es de ${n}.`,ifRight:' Si aciertas, ¡lo robas!',ifCpuRight:' ¡Si acierta, te lo roba!',
+  typeNum:'Escribe un número para verificar.',ok:'✅ ¡Correcto! El espacio es tuyo.',bad:a=>`❌ No es correcto. Escribiste ${a}.`,
+  cpuOk:'🤖 La computadora acertó.',cpuBad:a=>`🤖 La computadora se equivocó. Escribió ${a}.`,
+  youStole:n=>`⚡ ¡Le robaste el espacio a ${n}!`,cpuStole:n=>`⚡ ¡La computadora le robó el espacio a ${n}!`,
+  next:'Siguiente turno',cont:'Continuar',results:'Ver resultados',deckLeft:'Cartas en el mazo',free:'Cajas libres',history:'Historial de jugadas',
+  cpuWon:'¡Ganó la computadora!',youWin:n=>`¡Ganaste, ${n}!`,wins:n=>`¡Gana ${n}!`,and:' y ',tryAgain:' ¡Inténtalo otra vez!',
+  again:'Jugar otra vez',change:'Cambiar jugadores',
+  descLine:'¡Cuatro cajas en una línea!',descDom:(f,i)=>`¡Todas las cajas de ${f.toLowerCase()} ${i}!`,
+  descTie:n=>`¡Empate con ${n} cajas cada uno!`,descFinal:n=>`Se acabaron las cartas. ${n} cajas en total.`,
+  open:'libre',ofP:n=>'de '+n,logStole:n=>` (robó a ${n})`,logPass:(p,c)=>`${p}: pasó el turno con ${c}`,close:'Cerrar',
+  rulesHTML:`<h2>Reglas</h2><h3>Cómo jugar</h3><ol>
+    <li>En tu turno, toma una carta del mazo.</li>
+    <li>Elige un espacio del tablero de la misma familia: 📏 longitud, ⚖️ masa o 💧 volumen. Las cartas están en m, g o L, y el tablero no, así que ¡siempre tienes que convertir!</li>
+    <li>Convierte el valor de tu carta a la unidad del espacio. Ejemplo: 5 m en un espacio de cm es 500 cm.</li>
+    <li>Al verificar, la carta se voltea y muestra las conversiones. Si acertaste, el espacio es tuyo. Si no, pierdes el turno.</li>
+    <li>Si aciertas en un espacio de otro jugador, ¡se lo robas!</li></ol>
+    <h3>Maneras de ganar</h3><ul>
+    <li><b>Victoria Clásica:</b> cuatro cajas en una línea (fila, columna o diagonal).</li>
+    <li><b>Victoria Dominio:</b> todas las cajas de una familia.</li>
+    <li><b>Victoria Final:</b> si se acaban las cartas, gana quien tenga más cajas.</li></ul>
+    <p class="hint">Consejo: planifica para bloquear a los otros jugadores.</p>`,
+  helpTitle:'Tabla de ayuda',helpHint:'Unidad más pequeña: el número crece (multiplica). Unidad más grande: el número se hace más pequeño (divide).'
+},
+en:{
+  tagline:'Metric conversions for 5th grade',rules:'Rules',help:'Help chart',newGame:'New game',langAria:'Language',
+  setupTitle:'Setup',lead:'Draw a card, convert it to a square’s unit, and claim the board. The board changes every game.',
+  howPlay:'How do you want to play?',modeMulti:'👥 Players',modeCpu:'🤖 Against the computer',yourName:'Your name',
+  difficulty:'Difficulty',diffs:{facil:'Easy',medio:'Medium',dificil:'Hard'},
+  cpuNote:'The computer makes mistakes sometimes too. Check its answers!',
+  howMany:'How many players or teams?',names:'Names',team:n=>'Team '+n,player:'Player',computer:'Computer',nameAria:n=>'Player '+n+' name',
+  winWays:'Ways to win',types:{clasica:'Classic Win',dominio:'Domain Win',final:'Final Win'},
+  typeDesc:{clasica:'four squares in a line (row, column, or diagonal)',dominio:'every square in one family (length, mass, or volume)',final:'if the cards run out, whoever has the most squares wins'},
+  options:'Options',helpOpt:'Show the help chart button during the game',go:'Let’s play!',
+  fam:{len:'Length',mass:'Mass',vol:'Volume'},
+  turnOf:n=>n+'’s turn',cpuTurn:'🤖 Computer’s turn',drawCard:'Draw a card',drawAria:'Draw a card',thinking:'🤖 Thinking…',
+  tapDeck:'Tap the deck to draw a card.',cpuDrawing:'The computer is drawing a card',cpuChoosing:'The computer is choosing a square',
+  chooseSpace:(f,i)=>`Choose a <b>${f.toLowerCase()}</b> ${i} square on the board.`,noSpaces:'There are no open squares for this card.',
+  pass:'Pass turn',convert:(v,u)=>`Convert <b>${v}</b> to <b>${u}</b>:`,cpuConvert:(v,u)=>`The computer converts <b>${v}</b> to <b>${u}</b>:`,
+  answerIn:u=>'Answer in '+u,check:'Check',ownedBy:n=>`⚡ This square belongs to ${n}.`,ifRight:' Get it right and it’s yours!',ifCpuRight:' If it’s right, it steals your square!',
+  typeNum:'Type a number to check.',ok:'✅ Correct! The square is yours.',bad:a=>`❌ Not quite. You wrote ${a}.`,
+  cpuOk:'🤖 The computer got it right.',cpuBad:a=>`🤖 The computer made a mistake. It wrote ${a}.`,
+  youStole:n=>`⚡ You stole a square from ${n}!`,cpuStole:n=>`⚡ The computer stole a square from ${n}!`,
+  next:'Next turn',cont:'Continue',results:'See results',deckLeft:'Cards in deck',free:'Open squares',history:'Move history',
+  cpuWon:'The computer won!',youWin:n=>`You win, ${n}!`,wins:n=>`${n} wins!`,and:' and ',tryAgain:' Try again!',
+  again:'Play again',change:'Change players',
+  descLine:'Four squares in a line!',descDom:(f,i)=>`Every ${f.toLowerCase()} square ${i}!`,
+  descTie:n=>`It’s a tie with ${n} squares each!`,descFinal:n=>`Out of cards. ${n} squares total.`,
+  open:'open',ofP:n=>n+'’s',logStole:n=>` (stole from ${n})`,logPass:(p,c)=>`${p}: passed with ${c}`,close:'Close',
+  rulesHTML:`<h2>Rules</h2><h3>How to play</h3><ol>
+    <li>On your turn, draw a card from the deck.</li>
+    <li>Choose a square on the board from the same family: 📏 length, ⚖️ mass, or 💧 volume. Cards are in m, g, or L and the board isn’t, so you always have to convert!</li>
+    <li>Convert your card’s value to the square’s unit. Example: 5 m on a cm square is 500 cm.</li>
+    <li>When you check, the card flips to show the conversions. If you’re right, the square is yours. If not, you lose your turn.</li>
+    <li>If you’re right on another player’s square, you steal it!</li></ol>
+    <h3>Ways to win</h3><ul>
+    <li><b>Classic Win:</b> four squares in a line (row, column, or diagonal).</li>
+    <li><b>Domain Win:</b> every square in one family.</li>
+    <li><b>Final Win:</b> if the cards run out, whoever has the most squares wins.</li></ul>
+    <p class="hint">Tip: plan ahead to block the other players.</p>`,
+  helpTitle:'Help chart',helpHint:'Smaller unit: the number gets bigger (multiply). Bigger unit: the number gets smaller (divide).'
+}};
+
+const conv=(v,u)=>Number((v*FACT[u]).toPrecision(12));
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:8});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const close=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const app=document.getElementById('app');
+const modalroot=document.getElementById('modalroot');
+let S=null, modal=null;
+let setup={lang:'es',mode:'multi',n:2,names:['','','',''],clasica:true,dominio:true,ayuda:false,diff:'medio'};
+try{const s=JSON.parse(localStorage.getItem('caos-setup3')||'null');if(s&&s.names)setup=Object.assign(setup,s)}catch(e){}
+const T=()=>I18N[setup.lang];
+const persist=()=>{try{localStorage.setItem('caos-setup3',JSON.stringify(setup))}catch(e){}};
+
+function pname(i){const p=S.players[i];if(p.cpu)return T().computer;return p.name||(S.players.some(q=>q.cpu)?T().player:T().team(i+1))}
+const famName=f=>T().fam[f];
+
+function saveForm(){
+  const cnt=setup.mode==='cpu'?1:setup.n;
+  for(let i=0;i<cnt;i++){const el=document.getElementById('nm'+i);if(el)setup.names[i]=el.value.trim()}
+  const g=id=>document.getElementById(id);
+  if(g('oC'))setup.clasica=g('oC').checked;
+  if(g('oD'))setup.dominio=g('oD').checked;
+  if(g('oH'))setup.ayuda=g('oH').checked;
+}
+
+function renderTop(){
+  const t=T();
+  document.documentElement.lang=setup.lang;
+  document.getElementById('tagline').textContent=t.tagline;
+  const b=[`<div class="lang" role="group" aria-label="${t.langAria}">${[['es','Español'],['en','English']].map(([v,l])=>`<button data-act="setLang" data-v="${v}" class="${setup.lang===v?'on':''}" aria-pressed="${setup.lang===v}">${l}</button>`).join('')}</div>`,
+    `<button class="chip" data-act="rules">${t.rules}</button>`];
+  if(S&&S.opts.ayuda)b.push(`<button class="chip" data-act="help">${t.help}</button>`);
+  if(S)b.push(`<button class="chip" data-act="setup">${t.newGame}</button>`);
+  document.getElementById('topbtns').innerHTML=b.join('');
+}
+
+function renderSetup(){
+  const t=T(),cpu=setup.mode==='cpu',n=setup.n;
+  const seg=(act,opts,cur,cls='')=>`<div class="seg ${cls}">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" class="${v==cur?'on':''}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
+  const tog=(id,k,on)=>`<label class="tog"><input type="checkbox" id="${id}" ${on?'checked':''}><span><b>${t.types[k]}:</b> ${t.typeDesc[k]}</span></label>`;
+  app.innerHTML=`<section class="setup">
+    <h2>${t.setupTitle}</h2>
+    <p class="lead">${t.lead}</p>
+    <div class="q">${t.howPlay}</div>
+    ${seg('setMode',[['multi',t.modeMulti],['cpu',t.modeCpu]],setup.mode,'txt')}
+    ${cpu?`
+      <div class="q">${t.yourName}</div>
+      <div class="namerow"><span class="dot" style="background:${COLORS[0]}"></span><input id="nm0" value="${esc(setup.names[0])}" placeholder="${t.player}" maxlength="18" aria-label="${t.yourName}"></div>
+      <div class="q">${t.difficulty}</div>
+      ${seg('setDiff',Object.entries(t.diffs),setup.diff,'txt')}
+      <p class="note" style="margin-left:0">${t.cpuNote}</p>`
+    :`
+      <div class="q">${t.howMany}</div>
+      ${seg('setN',[[2,'2'],[3,'3'],[4,'4']],n)}
+      <div class="q">${t.names}</div>
+      ${Array.from({length:n},(_,i)=>`<div class="namerow"><span class="dot" style="background:${COLORS[i]}"></span><input id="nm${i}" value="${esc(setup.names[i])}" placeholder="${t.team(i+1)}" maxlength="18" aria-label="${t.nameAria(i+1)}"></div>`).join('')}`}
+    <div class="q">${t.winWays}</div>
+    ${tog('oC','clasica',setup.clasica)}
+    ${tog('oD','dominio',setup.dominio)}
+    <label class="tog locked"><input type="checkbox" checked disabled><span><b>${t.types.final}:</b> ${t.typeDesc.final}</span></label>
+    <div class="q">${t.options}</div>
+    <label class="tog"><input type="checkbox" id="oH" ${setup.ayuda?'checked':''}><span>${t.helpOpt}</span></label>
+    <button class="go" data-act="start">${t.go}</button>
+  </section>`;
+}
+
+function start(){saveForm();persist();newGame()}
+function newGame(){
+  const players=setup.mode==='cpu'
+    ?[{name:setup.names[0],color:COLORS[0]},{name:'',color:COLORS[1],cpu:true}]
+    :setup.names.slice(0,setup.n).map((name,i)=>({name,color:COLORS[i]}));
+  const deck=shuffle(CARDS.map(c=>({...c,unit:FAMS[c.fam].base})));
+  BOARD=shuffle(BOARD_SET.slice());
+  S={players,deck,opts:{clasica:setup.clasica,dominio:setup.dominio,ayuda:setup.ayuda,diff:setup.diff},
+     cur:0,card:null,sel:null,phase:'draw',owner:Array(16).fill(-1),log:[],last:null,win:null,fresh:false,cpuScheduled:false};
+  render();
+}
+
+const curP=()=>S.players[S.cur];
+const shown=c=>conv(c.v,c.unit);
+const canPick=i=>!!S.card&&FAM[BOARD[i]]===S.card.fam&&BOARD[i]!==S.card.unit&&S.owner[i]!==S.cur;
+
+function checkWin(p){
+  if(S.opts.clasica)for(const L of LINES)if(L.every(i=>S.owner[i]===p))return{type:'clasica',cells:L,winners:[p]};
+  if(S.opts.dominio)for(const f in FAMS){const cells=BOARD.map((u,i)=>FAM[u]===f?i:-1).filter(i=>i>=0);
+    if(cells.length&&cells.every(i=>S.owner[i]===p))return{type:'dominio',fam:f,cells,winners:[p]};}
+  return null;
+}
+const count=p=>S.owner.filter(o=>o===p).length;
+function finalWin(){
+  const c=S.players.map((_,i)=>count(i));const max=Math.max(...c);
+  const w=c.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+  return{type:'final',max,cells:S.owner.map((o,i)=>w.includes(o)&&max>0?i:-1).filter(i=>i>=0),winners:w};
+}
+function winDesc(w){const t=T();
+  if(w.type==='clasica')return t.descLine;
+  if(w.type==='dominio')return t.descDom(famName(w.fam),FAMS[w.fam].icon);
+  return w.winners.length>1?t.descTie(w.max):t.descFinal(w.max);
+}
+
+function doDraw(){S.card=S.deck.pop();S.sel=null;S.phase='choose';S.fresh=true;render()}
+function doSelect(i){S.sel=i;S.fresh=false;render()}
+function submit(ans){
+  const unit=BOARD[S.sel],exp=conv(S.card.v,unit),ok=close(ans,exp);
+  const prev=S.owner[S.sel];let stolen=null;
+  if(ok){if(prev>=0)stolen=prev;S.owner[S.sel]=S.cur}
+  S.last={ok,ans,exp,unit,i:S.sel,stolen,by:S.cur};
+  S.log.push({p:S.cur,from:`${fmt(shown(S.card))} ${S.card.unit}`,to:`${fmt(ans)} ${unit}`,ok,stolen});
+  S.phase='result';
+  if(ok){const w=checkWin(S.cur);if(w){S.win=w;S.phase='over'}}
+  render();
+}
+function doPass(){
+  S.log.push({p:S.cur,pass:true,from:`${fmt(shown(S.card))} ${S.card.unit}`});
+  S.last=null;nextTurn();
+}
+function nextTurn(){
+  S.card=null;S.sel=null;S.cpuScheduled=false;
+  if(S.deck.length===0){S.win=finalWin();S.phase='over';render();return}
+  S.cur=(S.cur+1)%S.players.length;S.phase='draw';render();
+}
+
+function scoreCell(i,me){
+  const prev=S.owner[i];
+  S.owner[i]=me;const w=checkWin(me);S.owner[i]=prev;
+  if(w)return 1000;
+  let s=0;
+  S.players.forEach((_,p)=>{if(p===me||prev===p)return;S.owner[i]=p;const t=checkWin(p);S.owner[i]=prev;if(t)s+=300});
+  for(const L of LINES){
+    if(!L.includes(i))continue;
+    const mine=L.filter(j=>S.owner[j]===me).length;
+    const opp=L.filter(j=>S.owner[j]>=0&&S.owner[j]!==me).length;
+    if(prev>=0&&prev!==me){const oc=L.filter(j=>S.owner[j]===prev).length;s+=oc*oc*1.5;if(opp===1)s+=(mine+1)**2}
+    else if(opp===0)s+=(mine+1)**2;
+    else if(mine===0)s+=opp*opp;
+  }
+  return s;
+}
+function cpuChoose(){
+  const c=[...Array(16).keys()].filter(canPick);if(!c.length)return -1;
+  if(Math.random()>DIFF[S.opts.diff].smart)return pick(c);
+  let best=c[0],bs=-Infinity;
+  for(const i of c){const s=scoreCell(i,S.cur)+Math.random()*.8;if(s>bs){bs=s;best=i}}
+  return best;
+}
+function cpuAnswer(){
+  const unit=BOARD[S.sel],exp=conv(S.card.v,unit);
+  if(Math.random()<DIFF[S.opts.diff].acc)return exp;
+  const from=shown(S.card),r=FACT[unit]/FACT[S.card.unit];
+  const wrong=[exp*10,exp/10,from/r,exp*100,exp/100].map(x=>Number(x.toPrecision(10))).filter(x=>!close(x,exp));
+  return pick(wrong);
+}
+function cpuTurn(){
+  const g=S,later=(ms,f)=>setTimeout(()=>{if(S===g&&!S.win)f()},ms);
+  later(900,()=>{doDraw();later(1300,()=>{
+    const i=cpuChoose();
+    if(i<0){doPass();return}
+    doSelect(i);
+    const ans=cpuAnswer(),str=fmt(ans);let k=0;
+    later(500,function type(){
+      const el=document.getElementById('ans');k++;if(el)el.value=str.slice(0,k);
+      if(k<str.length)later(140,type);else later(700,()=>submit(ans));
+    });
+  })});
+}
+
+const ACT={
+  setLang(t){if(!S)saveForm();setup.lang=t.dataset.v;persist();render();if(modal)renderModal()},
+  setMode(t){saveForm();setup.mode=t.dataset.v;renderSetup()},
+  setN(t){saveForm();setup.n=+t.dataset.v;renderSetup()},
+  setDiff(t){saveForm();setup.diff=t.dataset.v;renderSetup()},
+  start,
+  draw(){if(curP().cpu||S.phase!=='draw')return;doDraw()},
+  cell(t){
+    if(S.phase!=='choose'||curP().cpu)return;const i=+t.dataset.i;
+    if(!canPick(i))return;
+    doSelect(i);const a=document.getElementById('ans');a&&a.focus();
+  },
+  check(){
+    if(curP().cpu)return;
+    const el=document.getElementById('ans');if(!el)return;
+    const raw=el.value.trim().replace(/\s/g,'').replace(/,/g,'').replace(/[a-zA-Z]/g,'');
+    if(raw===''||isNaN(Number(raw))){document.getElementById('err').textContent=T().typeNum;el.focus();return}
+    submit(Number(raw));
+  },
+  pass(){if(curP().cpu)return;doPass()},
+  next(){if(S.phase==='result')nextTurn()},
+  again(){newGame()},
+  setup(){S=null;render()},
+  rules(){modal='rules';renderModal()},
+  help(){modal='help';renderModal()},
+  closeModal(){modal=null;renderModal()}
+};
+
+function cardHTML(){
+  const c=S.card,f=FAMS[c.fam];
+  const showBack=S.phase==='result'||(S.phase==='over'&&S.last&&S.card);
+  const target=S.last?S.last.unit:null;
+  return `<div class="card ${S.fresh?'pop':''}" id="card" ${showBack?'data-flip="1"':''}>
+    <div class="inner">
+      <div class="face front" style="--fc:var(--${c.fam})"><div class="icon">${f.icon}</div><div class="val">${fmt(shown(c))} ${c.unit}</div></div>
+      <div class="face back"><div class="lg">Caos de<br>Conversiones</div>
+        <ul>${f.units.map(u=>`<li class="${u===target?'target':''}">${fmt(conv(c.v,u))} ${u}</li>`).join('')}</ul></div>
+    </div></div>`;
+}
+
+function actionHTML(){
+  const t=T(),cpu=!!curP().cpu;
+  if(S.phase==='draw')return cpu?`<p class="prompt thinking" style="margin:0">${t.cpuDrawing}</p>`:`<p class="prompt" style="margin:0">${t.tapDeck}</p>`;
+  if(S.phase==='choose'){
+    const f=FAMS[S.card.fam],val=`${fmt(shown(S.card))} ${S.card.unit}`;
+    const any=[...Array(16).keys()].some(canPick);
+    if(S.sel===null){
+      if(cpu)return `<p class="prompt thinking">${t.cpuChoosing}</p>`;
+      return `<p class="prompt">${t.chooseSpace(famName(S.card.fam),f.icon)}</p>
+      ${any?'':`<p class="steal">${t.noSpaces}</p>`}
+      <div class="row"><button class="btn ghost" data-act="pass">${t.pass}</button></div>`;
+    }
+    const unit=BOARD[S.sel],o=S.owner[S.sel];
+    return `<p class="prompt">${cpu?t.cpuConvert(val,unit):t.convert(val,unit)}</p>
+      <div class="ansrow"><input id="ans" inputmode="decimal" autocomplete="off" aria-label="${t.answerIn(unit)}" ${cpu?'readonly':''}><span class="u">${unit}</span>
+      ${cpu?'':`<button class="btn" data-act="check">${t.check}</button>`}</div>
+      <p class="err" id="err" role="alert"></p>
+      ${o>=0?`<p class="steal">${t.ownedBy(esc(pname(o)))}${cpu?t.ifCpuRight:t.ifRight}</p>`:''}
+      ${cpu?'':`<div class="row"><button class="btn ghost" data-act="pass">${t.pass}</button></div>`}`;
+  }
+  if(S.phase==='result'){
+    const L=S.last,eq=`<span class="big">${fmt(shown(S.card))} ${S.card.unit} = ${fmt(L.exp)} ${L.unit}</span>`,a=`${fmt(L.ans)} ${L.unit}`;
+    let v=cpu
+      ?(L.ok?`<div class="verdict ok" role="status">${t.cpuOk}${eq}</div>`:`<div class="verdict bad" role="status">${t.cpuBad(a)}${eq}</div>`)
+      :(L.ok?`<div class="verdict ok" role="status">${t.ok}${eq}</div>`:`<div class="verdict bad" role="status">${t.bad(a)}${eq}</div>`);
+    if(L.stolen!==null)v+=`<p class="steal">${cpu?t.cpuStole(esc(pname(L.stolen))):t.youStole(esc(pname(L.stolen)))}</p>`;
+    return v+`<button class="btn wide" data-act="next">${S.deck.length?(cpu?t.cont:t.next):t.results}</button>`;
+  }
+  return '';
+}
+
+function logLine(e){const t=T();
+  return e.pass?t.logPass(pname(e.p),e.from):`${pname(e.p)}: ${e.from} → ${e.to} ${e.ok?'✅':'❌'}${e.stolen!==null?t.logStole(pname(e.stolen)):''}`;
+}
+
+function render(){
+  renderTop();
+  if(!S){renderSetup();return}
+  const t=T(),cpu=!!curP().cpu,p=curP();
+  const picking=S.phase==='choose';
+  const winSet=new Set(S.win?S.win.cells:[]);
+  const cells=BOARD.map((u,i)=>{
+    const f=FAM[u],o=S.owner[i];
+    const can=picking&&canPick(i);
+    const cls=['cell',f,o>=0?'owned':'',picking?(can?(cpu?'':'pick'):'dim'):'',S.sel===i?'sel':'',winSet.has(i)?'win':''].join(' ');
+    const label=`${u}, ${famName(f)}, ${o>=0?t.ofP(pname(o)):t.open}`;
+    return `<button class="${cls}" data-act="cell" data-i="${i}" ${o>=0?`style="background:${S.players[o].color}"`:''} aria-label="${esc(label)}" ${picking&&!can?'aria-disabled="true"':''}>
+      <span class="fam">${FAMS[f].icon}</span>${u}${o>=0?`<span class="badge">${o+1}</span>`:''}<span class="bar"></span></button>`;
+  }).join('');
+
+  let panel;
+  if(S.phase==='over'){
+    const w=S.win,names=w.winners.map(i=>esc(pname(i))).join(t.and);
+    const cpuWon=w.winners.length===1&&S.players[w.winners[0]].cpu;
+    const vsCpu=S.players.some(q=>q.cpu);
+    const title=cpuWon?t.cpuWon:(vsCpu&&w.winners.length===1?t.youWin(names):t.wins(names));
+    panel=`<div class="box winbox"><div class="trophy">${cpuWon?'🤖':'🏆'}</div>
+      <h2>${title}</h2><p>${t.types[w.type]}. ${winDesc(w)}${cpuWon?t.tryAgain:''}</p>
+      ${S.last&&S.card?`<div class="verdict ok" style="margin-top:12px;text-align:left">✅ ${fmt(shown(S.card))} ${S.card.unit} = ${fmt(S.last.exp)} ${S.last.unit}</div>`:''}
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="again">${t.again}</button><button class="btn ghost" data-act="setup">${t.change}</button></div></div>`;
+  }else{
+    panel=`<div class="turn"><span class="dot" style="background:${p.color}"></span>${cpu?t.cpuTurn:t.turnOf(esc(pname(S.cur)))}</div>
+      <div class="cardzone">${S.phase==='draw'
+        ?(cpu?`<div class="deck wait" aria-hidden="true"><span class="lg">Caos de<br>Conversiones</span><span class="cta">${t.thinking}</span></div>`
+             :`<button class="deck" data-act="draw" aria-label="${t.drawAria}"><span class="lg">Caos de<br>Conversiones</span><span class="cta">${t.drawCard}</span></button>`)
+        :cardHTML()}</div>
+      <div class="box" aria-live="polite">${actionHTML()}</div>`;
+  }
+  const scores=S.players.map((q,i)=>`<div class="score ${i===S.cur&&S.phase!=='over'?'cur':''}"><span class="dot" style="background:${q.color}"></span>${i+1}. ${q.cpu?'🤖 ':''}${esc(pname(i))}<span class="n">${count(i)}</span></div>`).join('');
+  const free=S.owner.filter(o=>o<0).length;
+
+  app.innerHTML=`<div class="game">
+    <section>
+      <div class="board ${picking?'picking':''}">${cells}</div>
+      <div class="legend"><span><i style="background:var(--len)"></i>📏 ${t.fam.len}</span><span><i style="background:var(--mass)"></i>⚖️ ${t.fam.mass}</span><span><i style="background:var(--vol)"></i>💧 ${t.fam.vol}</span></div>
+    </section>
+    <aside class="panel">
+      ${panel}
+      <div class="box"><div class="scores">${scores}</div>
+        <div class="meta"><span>${t.deckLeft}: ${S.deck.length}</span><span>${t.free}: ${free}</span></div></div>
+      ${S.log.length?`<details><summary>${t.history} (${S.log.length})</summary><ol>${S.log.map(l=>`<li>${esc(logLine(l))}</li>`).join('')}</ol></details>`:''}
+    </aside></div>`;
+  const card=document.getElementById('card');
+  if(card&&card.dataset.flip)requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('flipped')));
+  S.fresh=false;
+  if(S.phase==='draw'&&cpu&&!S.cpuScheduled){S.cpuScheduled=true;cpuTurn()}
+}
+
+function renderModal(){
+  if(!modal){modalroot.innerHTML='';return}
+  const t=T();
+  const body=modal==='rules'?t.rulesHTML:`<h2>${t.helpTitle}</h2>
+    <div class="facts">
+      <div>1 km = 1,000 m</div><div>1 m = 100 cm</div><div>1 m = 1,000 mm</div><div>1 cm = 10 mm</div>
+      <div class="m">1 kg = 1,000 g</div><div class="m">1 g = 1,000 mg</div>
+      <div class="v">1 L = 1,000 mL</div>
+    </div>
+    <p class="hint">${t.helpHint}</p>`;
+  modalroot.innerHTML=`<div class="scrim" data-act="closeModal"><div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">${body}
+    <button class="btn wide" data-act="closeModal">${t.close}</button></div></div>`;
+  modalroot.querySelector('.modal .btn').focus();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  if(t.classList.contains('scrim')&&e.target!==t)return;
+  const a=ACT[t.dataset.act];a&&a(t);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();ACT.check()}
+  if(e.key==='Escape'&&modal)ACT.closeModal();
+});
+render();
+</script>
+</body>
+</html>
