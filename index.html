@@ -177,6 +177,90 @@ details ol{margin:8px 0 0;padding-left:22px;max-height:180px;overflow:auto}
 .lang{display:flex;padding:3px;background:var(--surface);border:1px solid var(--soft);border-radius:999px}
 .lang button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--muted)}
 .lang button.on{background:var(--ink);color:var(--surface)}
+.chip .ic{margin-right:4px}
+.modal.wide{max-width:920px;padding:24px clamp(16px,3vw,30px)}
+/* Conversion chart */
+.chartscroll{overflow-x:auto;margin:0 -6px;padding:0 6px 4px}
+.mc{min-width:660px}
+.mc .dir{font-weight:700;font-size:14px;color:var(--muted);text-align:center;margin:4px 0}
+.mc .dir b{color:var(--ink)}
+.mc .arcs{display:grid;grid-template-columns:.5fr repeat(6,1fr) .5fr;align-items:end}
+.mc .arc{display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-weight:700;font-size:14px;color:var(--ink)}
+.mc .arcs.down .arc{flex-direction:column-reverse}
+.mc .arc svg{width:78%;height:26px;overflow:visible}
+.mc .arc path{fill:none;stroke:var(--muted);stroke-width:2;vector-effect:non-scaling-stroke}
+.mc .arcs.up .arc path{stroke:var(--len)} .mc .arcs.down .arc path{stroke:var(--mass)}
+.mc .cols{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--soft);border-radius:16px;overflow:hidden;background:var(--surface)}
+.mc .col{display:flex;flex-direction:column;text-align:center;border-left:1px solid var(--soft)}
+.mc .col:first-child{border-left:0}
+.mc .col.base{background:var(--surface2)}
+.mc .mn{padding:8px 4px;font-weight:600;font-size:13px;color:var(--muted);border-bottom:1px solid var(--soft)}
+.mc .mn b{color:var(--ink);font-size:15px}
+.mc .px{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 4px 10px;min-height:118px}
+.mc .px .name{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:20px}
+.mc .px .ab{font-family:var(--display);font-weight:700;font-size:16px;color:var(--muted)}
+.mc .px .bl{font-size:13px;font-weight:700;line-height:1.35}
+.mc .px .bl b{font-family:var(--display);font-size:15px}
+.mc .eq{padding:8px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.mc .eq small{display:block;font-size:11px}
+.mc .val{padding:10px 4px;border-top:1px solid var(--soft);font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.mc .val small{font-family:var(--body);font-weight:700;font-size:11px;color:var(--muted)}
+.mc .col.ingame .name{color:var(--accent)}
+.chartnote{color:var(--muted);font-size:14px;margin:12px 0 0}
+.chartnote b{color:var(--accent)}
+
+/* Scratch pad */
+.padwrap{position:fixed;inset:0;z-index:60;background:rgba(8,12,24,.5);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px)}
+.padwrap[hidden]{display:none}
+.pad{width:100%;max-width:1000px;height:min(760px,100%);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--soft);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.padbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--soft)}
+.padbar h2{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:18px}
+.padprob{color:var(--muted);font-weight:600;font-size:15px}
+.padprob b{font-family:var(--display);color:var(--ink)}
+.tools{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--soft);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;color:var(--ink)}
+.tool svg{width:18px;height:18px}
+.tool.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tool.close{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tool:disabled{opacity:.4;cursor:default}
+.paper{flex:1;position:relative;background:#fff;min-height:200px}
+.paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+.paper.erasing canvas{cursor:cell}
+/* Wrong-answer explanation */
+.ex{margin-top:14px;padding-top:14px;border-top:1px solid var(--soft)}
+.ex h3{margin:0 0 8px;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:17px}
+.ex .diag{margin:0 0 10px;font-weight:700;font-size:14px;color:var(--warn)}
+.ex ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ex li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.ex li>.n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px}
+.ex li p{margin:2px 0 8px;font-size:15px;line-height:1.45}
+.ex li p b{font-family:var(--display);font-weight:700}
+.exsvg{display:block;width:100%;height:auto;max-width:460px}
+.exsvg text{font-family:var(--display);font-weight:700}
+.exsvg .cbox{fill:var(--surface2);stroke:var(--soft);stroke-width:1}
+.exsvg .from .cbox{fill:var(--surface);stroke:var(--warn);stroke-width:2.5}
+.exsvg .to .cbox{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:var(--accent);stroke-width:2.5}
+.exsvg .unit{fill:var(--ink);font-size:19px}
+.exsvg .pre{fill:var(--muted);font-size:11.5px;font-weight:600}
+.exsvg .tag{font-size:13px;font-weight:800}
+.exsvg .from .tag{fill:var(--warn)} .exsvg .to .tag{fill:var(--accent)}
+.exsvg .hop{fill:none;stroke-width:2}
+.exsvg .hop.r{stroke:var(--len)} .exsvg .hop.l{stroke:var(--mass)}
+.exsvg .hl{font-size:13px;fill:var(--ink)}
+.exsvg .dg rect{fill:var(--surface2);stroke:var(--soft)}
+.exsvg .dg text{fill:var(--ink);font-size:22px}
+.exsvg .dg.add rect{fill:color-mix(in srgb,var(--accent) 10%,var(--surface));stroke:var(--accent);stroke-dasharray:4 3;stroke-width:1.5}
+.exsvg .dg.add text{fill:var(--accent)}
+.exsvg .dg.fade text{opacity:.35}
+.exsvg .pt0{fill:var(--surface);stroke:var(--muted);stroke-width:2}
+.exsvg .pt1{fill:var(--accent)}
+.exlegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.exlegend span{display:flex;align-items:center;gap:5px}
+.exlegend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.exlegend i.o{border:2px solid var(--muted)} .exlegend i.f{background:var(--accent)}
+.exlegend i.z{border-radius:3px;border:1.5px dashed var(--accent)}
+.exres{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:20px;margin-top:4px}
+.exres .x{color:var(--muted);font-weight:700;font-size:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -187,6 +271,22 @@ details ol{margin:8px 0 0;padding-left:22px;max-height:180px;overflow:auto}
 </header>
 <main id="app"></main>
 <div id="modalroot"></div>
+<div class="padwrap" id="pad" hidden>
+  <div class="pad" role="dialog" aria-modal="true" aria-labelledby="padTitle">
+    <div class="padbar">
+      <h2 id="padTitle"></h2>
+      <span class="padprob" id="padProb"></span>
+      <div class="tools">
+        <button class="tool on" id="tPen" data-act="padTool" data-v="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg><span></span></button>
+        <button class="tool" id="tEraser" data-act="padTool" data-v="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20H8l-4-4a2 2 0 010-3l9-9a2 2 0 013 0l5 5a2 2 0 010 3l-8 8"/><path d="M7 10l7 7"/></svg><span></span></button>
+        <button class="tool" id="tUndo" data-act="padUndo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg><span></span></button>
+        <button class="tool" id="tClear" data-act="padClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span></span></button>
+        <button class="tool close" id="tClose" data-act="padClose"><span></span></button>
+      </div>
+    </div>
+    <div class="paper" id="paper"><canvas id="padCanvas"></canvas></div>
+  </div>
+</div>
 
 <script>
 const FAM={mm:'len',cm:'len',m:'len',km:'len',mg:'mass',g:'mass',kg:'mass',mL:'vol',L:'vol'};
@@ -210,7 +310,7 @@ const DIFF={facil:{acc:.6,smart:0},medio:{acc:.78,smart:.65},dificil:{acc:.92,sm
 
 const I18N={
 es:{
-  tagline:'Conversiones métricas para 5.º grado',rules:'Reglas',help:'Tabla de ayuda',newGame:'Nuevo juego',langAria:'Idioma',
+  tagline:'Conversiones métricas para 5.º grado',rules:'Reglas',chart:'Tabla de conversión',pad:'Papel borrador',pencil:'Lápiz',eraser:'Borrador',undo:'Deshacer',clearAll:'Borrar todo',done:'Listo',yourCard:v=>`Tu carta: <b>${v}</b>`,newGame:'Nuevo juego',langAria:'Idioma',
   setupTitle:'Preparación',lead:'Toma una carta, conviértela a la unidad de un espacio y reclama el tablero. El tablero cambia en cada partida.',
   howPlay:'¿Cómo quieres jugar?',modeMulti:'👥 Jugadores',modeCpu:'🤖 Contra la computadora',yourName:'Tu nombre',
   difficulty:'Dificultad',diffs:{facil:'Fácil',medio:'Medio',dificil:'Difícil'},
@@ -218,7 +318,7 @@ es:{
   howMany:'¿Cuántos jugadores o equipos?',names:'Nombres',team:n=>'Equipo '+n,player:'Jugador',computer:'Computadora',nameAria:n=>'Nombre del jugador '+n,
   winWays:'Maneras de ganar',types:{clasica:'Victoria Clásica',dominio:'Victoria Dominio',final:'Victoria Final'},
   typeDesc:{clasica:'cuatro cajas en una línea (fila, columna o diagonal)',dominio:'todas las cajas de una familia (longitud, masa o volumen)',final:'si se acaban las cartas, gana quien tenga más cajas'},
-  options:'Opciones',helpOpt:'Mostrar el botón de tabla de ayuda durante el juego',go:'¡A jugar!',
+  go:'¡A jugar!',
   fam:{len:'Longitud',mass:'Masa',vol:'Volumen'},
   turnOf:n=>'Turno de '+n,cpuTurn:'🤖 Turno de la computadora',drawCard:'Toma una carta',drawAria:'Tomar una carta',thinking:'🤖 Pensando…',
   tapDeck:'Toca el mazo para tomar una carta.',cpuDrawing:'La computadora está tomando una carta',cpuChoosing:'La computadora está eligiendo un espacio',
@@ -245,10 +345,26 @@ es:{
     <li><b>Victoria Dominio:</b> todas las cajas de una familia.</li>
     <li><b>Victoria Final:</b> si se acaban las cartas, gana quien tenga más cajas.</li></ul>
     <p class="hint">Consejo: planifica para bloquear a los otros jugadores.</p>`,
-  helpTitle:'Tabla de ayuda',helpHint:'Unidad más pequeña: el número crece (multiplica). Unidad más grande: el número se hace más pequeño (divide).'
+  chartTitle:'Conversiones métricas',
+  chartUp:'Multiplica por 10 en cada paso hacia una unidad <b>más pequeña</b> (mueve el punto decimal a la derecha)',
+  chartDown:'Divide entre 10 en cada paso hacia una unidad <b>más grande</b> (mueve el punto decimal a la izquierda)',
+  mnemonic:null,baseLbl:'BASE',baseUnits:['metro (m)','litro (L)','gramo (g)'],
+  prefixes:['Kilo','Hecto','Deca','','Deci','Centi','Mili'],
+  exTitle:'Cómo resolverlo',exStart:'inicio',exGoal:'meta',
+  ex1:(a,b,n,r)=>`En la tabla, de <b>${a}</b> a <b>${b}</b> hay <b>${n} ${n===1?'columna':'columnas'} hacia la ${r?'derecha':'izquierda'}</b>.`,
+  ex2r:f=>`Cada columna a la derecha multiplica por 10, así que multiplicas por <b>${f}</b>. La unidad es más pequeña, entonces el número se hace más grande.`,
+  ex2l:f=>`Cada columna a la izquierda divide entre 10, así que divides entre <b>${f}</b>. La unidad es más grande, entonces el número se hace más pequeño.`,
+  ex3whole:(n,v)=>`Mueve el punto decimal <b>${n} ${n===1?'lugar':'lugares'} a la derecha</b>. En un número entero el punto está escondido al final (${v} = ${v}.), así que ¡es como agregar ${['','un cero','dos ceros','tres ceros'][n]||n+' ceros'}!`,
+  ex3r:n=>`Mueve el punto decimal <b>${n} ${n===1?'lugar':'lugares'} a la derecha</b>. Si faltan dígitos, agrega ceros.`,
+  ex3l:n=>`Mueve el punto decimal <b>${n} ${n===1?'lugar':'lugares'} a la izquierda</b>. Si faltan dígitos, agrega ceros al frente.`,
+  exLegOld:'punto original',exLegNew:'punto nuevo',exLegAdd:'cero agregado',
+  diagWrongDir:'Esa respuesta movió el punto decimal hacia el lado equivocado.',
+  diagCount:(k,n)=>`Esa respuesta movió el punto decimal ${k} ${k===1?'lugar':'lugares'}, pero necesitabas ${n}.`,
+  diagDigits:'Revisa los dígitos: no cambian, solo cambia el lugar del punto decimal.',
+  chartNote:'Las unidades en <b>azul</b> son las que usamos en el juego: kilo (km, kg), centi (cm) y mili (mm, mg, mL).'
 },
 en:{
-  tagline:'Metric conversions for 5th grade',rules:'Rules',help:'Help chart',newGame:'New game',langAria:'Language',
+  tagline:'Metric conversions for 5th grade',rules:'Rules',chart:'Conversion chart',pad:'Scratch pad',pencil:'Pencil',eraser:'Eraser',undo:'Undo',clearAll:'Clear all',done:'Done',yourCard:v=>`Your card: <b>${v}</b>`,newGame:'New game',langAria:'Language',
   setupTitle:'Setup',lead:'Draw a card, convert it to a square’s unit, and claim the board. The board changes every game.',
   howPlay:'How do you want to play?',modeMulti:'👥 Players',modeCpu:'🤖 Against the computer',yourName:'Your name',
   difficulty:'Difficulty',diffs:{facil:'Easy',medio:'Medium',dificil:'Hard'},
@@ -256,7 +372,7 @@ en:{
   howMany:'How many players or teams?',names:'Names',team:n=>'Team '+n,player:'Player',computer:'Computer',nameAria:n=>'Player '+n+' name',
   winWays:'Ways to win',types:{clasica:'Classic Win',dominio:'Domain Win',final:'Final Win'},
   typeDesc:{clasica:'four squares in a line (row, column, or diagonal)',dominio:'every square in one family (length, mass, or volume)',final:'if the cards run out, whoever has the most squares wins'},
-  options:'Options',helpOpt:'Show the help chart button during the game',go:'Let’s play!',
+  go:'Let’s play!',
   fam:{len:'Length',mass:'Mass',vol:'Volume'},
   turnOf:n=>n+'’s turn',cpuTurn:'🤖 Computer’s turn',drawCard:'Draw a card',drawAria:'Draw a card',thinking:'🤖 Thinking…',
   tapDeck:'Tap the deck to draw a card.',cpuDrawing:'The computer is drawing a card',cpuChoosing:'The computer is choosing a square',
@@ -283,7 +399,23 @@ en:{
     <li><b>Domain Win:</b> every square in one family.</li>
     <li><b>Final Win:</b> if the cards run out, whoever has the most squares wins.</li></ul>
     <p class="hint">Tip: plan ahead to block the other players.</p>`,
-  helpTitle:'Help chart',helpHint:'Smaller unit: the number gets bigger (multiply). Bigger unit: the number gets smaller (divide).'
+  chartTitle:'Metric conversions',
+  chartUp:'Multiply by 10 for each step to a <b>smaller</b> unit (move the decimal point to the right)',
+  chartDown:'Divide by 10 for each step to a <b>bigger</b> unit (move the decimal point to the left)',
+  mnemonic:['King','Henry','Died','By','Drinking','Chocolate','Milk'],baseLbl:'BASE',baseUnits:['meter (m)','liter (L)','gram (g)'],
+  prefixes:['Kilo','Hecto','Deka','','Deci','Centi','Milli'],
+  exTitle:'How to solve it',exStart:'start',exGoal:'goal',
+  ex1:(a,b,n,r)=>`On the chart, going from <b>${a}</b> to <b>${b}</b> is <b>${n} ${n===1?'column':'columns'} to the ${r?'right':'left'}</b>.`,
+  ex2r:f=>`Each column to the right multiplies by 10, so you multiply by <b>${f}</b>. The unit is smaller, so the number gets bigger.`,
+  ex2l:f=>`Each column to the left divides by 10, so you divide by <b>${f}</b>. The unit is bigger, so the number gets smaller.`,
+  ex3whole:(n,v)=>`Move the decimal point <b>${n} ${n===1?'place':'places'} to the right</b>. In a whole number the decimal point is hiding at the end (${v} = ${v}.), so it's like adding ${['','one zero','two zeros','three zeros'][n]||n+' zeros'}!`,
+  ex3r:n=>`Move the decimal point <b>${n} ${n===1?'place':'places'} to the right</b>. If you run out of digits, add zeros.`,
+  ex3l:n=>`Move the decimal point <b>${n} ${n===1?'place':'places'} to the left</b>. If you run out of digits, add zeros in front.`,
+  exLegOld:'original point',exLegNew:'new point',exLegAdd:'added zero',
+  diagWrongDir:'That answer moved the decimal point the wrong way.',
+  diagCount:(k,n)=>`That answer moved the decimal point ${k} ${k===1?'place':'places'}, but you needed ${n}.`,
+  diagDigits:'Check the digits: they stay the same. Only the decimal point moves.',
+  chartNote:'The units in <b>blue</b> are the ones used in the game: kilo (km, kg), centi (cm), and milli (mm, mg, mL).'
 }};
 
 const conv=(v,u)=>Number((v*FACT[u]).toPrecision(12));
@@ -310,7 +442,6 @@ function saveForm(){
   const g=id=>document.getElementById(id);
   if(g('oC'))setup.clasica=g('oC').checked;
   if(g('oD'))setup.dominio=g('oD').checked;
-  if(g('oH'))setup.ayuda=g('oH').checked;
 }
 
 function renderTop(){
@@ -319,7 +450,8 @@ function renderTop(){
   document.getElementById('tagline').textContent=t.tagline;
   const b=[`<div class="lang" role="group" aria-label="${t.langAria}">${[['es','Español'],['en','English']].map(([v,l])=>`<button data-act="setLang" data-v="${v}" class="${setup.lang===v?'on':''}" aria-pressed="${setup.lang===v}">${l}</button>`).join('')}</div>`,
     `<button class="chip" data-act="rules">${t.rules}</button>`];
-  if(S&&S.opts.ayuda)b.push(`<button class="chip" data-act="help">${t.help}</button>`);
+  b.push(`<button class="chip" data-act="chart"><span class="ic" aria-hidden="true">📐</span>${t.chart}</button>`,
+         `<button class="chip" data-act="padOpen"><span class="ic" aria-hidden="true">✏️</span>${t.pad}</button>`);
   if(S)b.push(`<button class="chip" data-act="setup">${t.newGame}</button>`);
   document.getElementById('topbtns').innerHTML=b.join('');
 }
@@ -348,8 +480,6 @@ function renderSetup(){
     ${tog('oC','clasica',setup.clasica)}
     ${tog('oD','dominio',setup.dominio)}
     <label class="tog locked"><input type="checkbox" checked disabled><span><b>${t.types.final}:</b> ${t.typeDesc.final}</span></label>
-    <div class="q">${t.options}</div>
-    <label class="tog"><input type="checkbox" id="oH" ${setup.ayuda?'checked':''}><span>${t.helpOpt}</span></label>
     <button class="go" data-act="start">${t.go}</button>
   </section>`;
 }
@@ -455,7 +585,7 @@ function cpuTurn(){
 }
 
 const ACT={
-  setLang(t){if(!S)saveForm();setup.lang=t.dataset.v;persist();render();if(modal)renderModal()},
+  setLang(t){if(!S)saveForm();setup.lang=t.dataset.v;persist();render();if(modal)renderModal();padLabels()},
   setMode(t){saveForm();setup.mode=t.dataset.v;renderSetup()},
   setN(t){saveForm();setup.n=+t.dataset.v;renderSetup()},
   setDiff(t){saveForm();setup.diff=t.dataset.v;renderSetup()},
@@ -478,7 +608,12 @@ const ACT={
   again(){newGame()},
   setup(){S=null;render()},
   rules(){modal='rules';renderModal()},
-  help(){modal='help';renderModal()},
+  chart(){padClose();modal='chart';renderModal()},
+  padOpen(){modal=null;renderModal();padOpen()},
+  padClose(){padClose()},
+  padTool(t){padSetTool(t.dataset.v)},
+  padUndo(){padUndo()},
+  padClear(){padClear()},
   closeModal(){modal=null;renderModal()}
 };
 
@@ -512,7 +647,7 @@ function actionHTML(){
       ${cpu?'':`<button class="btn" data-act="check">${t.check}</button>`}</div>
       <p class="err" id="err" role="alert"></p>
       ${o>=0?`<p class="steal">${t.ownedBy(esc(pname(o)))}${cpu?t.ifCpuRight:t.ifRight}</p>`:''}
-      ${cpu?'':`<div class="row"><button class="btn ghost" data-act="pass">${t.pass}</button></div>`}`;
+      ${cpu?'':`<div class="row"><button class="btn ghost" data-act="padOpen">✏️ ${t.pad}</button><button class="btn ghost" data-act="pass">${t.pass}</button></div>`}`;
   }
   if(S.phase==='result'){
     const L=S.last,eq=`<span class="big">${fmt(shown(S.card))} ${S.card.unit} = ${fmt(L.exp)} ${L.unit}</span>`,a=`${fmt(L.ans)} ${L.unit}`;
@@ -520,6 +655,7 @@ function actionHTML(){
       ?(L.ok?`<div class="verdict ok" role="status">${t.cpuOk}${eq}</div>`:`<div class="verdict bad" role="status">${t.cpuBad(a)}${eq}</div>`)
       :(L.ok?`<div class="verdict ok" role="status">${t.ok}${eq}</div>`:`<div class="verdict bad" role="status">${t.bad(a)}${eq}</div>`);
     if(L.stolen!==null)v+=`<p class="steal">${cpu?t.cpuStole(esc(pname(L.stolen))):t.youStole(esc(pname(L.stolen)))}</p>`;
+    if(!L.ok)v+=explainHTML(shown(S.card),S.card.unit,L.unit,S.card.fam,L.ans);
     return v+`<button class="btn wide" data-act="next">${S.deck.length?(cpu?t.cont:t.next):t.results}</button>`;
   }
   return '';
@@ -585,14 +721,8 @@ function render(){
 function renderModal(){
   if(!modal){modalroot.innerHTML='';return}
   const t=T();
-  const body=modal==='rules'?t.rulesHTML:`<h2>${t.helpTitle}</h2>
-    <div class="facts">
-      <div>1 km = 1,000 m</div><div>1 m = 100 cm</div><div>1 m = 1,000 mm</div><div>1 cm = 10 mm</div>
-      <div class="m">1 kg = 1,000 g</div><div class="m">1 g = 1,000 mg</div>
-      <div class="v">1 L = 1,000 mL</div>
-    </div>
-    <p class="hint">${t.helpHint}</p>`;
-  modalroot.innerHTML=`<div class="scrim" data-act="closeModal"><div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">${body}
+  const body=modal==='rules'?t.rulesHTML:chartHTML();
+  modalroot.innerHTML=`<div class="scrim" data-act="closeModal"><div class="modal ${modal==='chart'?'wide':''}" role="dialog" aria-modal="true" onclick="event.stopPropagation()">${body}
     <button class="btn wide" data-act="closeModal">${t.close}</button></div></div>`;
   modalroot.querySelector('.modal .btn').focus();
 }
@@ -604,8 +734,190 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();ACT.check()}
-  if(e.key==='Escape'&&modal)ACT.closeModal();
+  if(e.key==='Escape'){if(!padEl.hidden)padClose();else if(modal)ACT.closeModal()}
 });
+/* ---------- Wrong-answer explanation ---------- */
+const COLS={len:['km','hm','dam','m','dm','cm','mm'],mass:['kg','hg','dag','g','dg','cg','mg'],vol:['kL','hL','daL','L','dL','cL','mL']};
+function explainHTML(v,from,to,fam,ans){
+  const t=T(),cols=COLS[fam],a=cols.indexOf(from),b=cols.indexOf(to),n=b-a,right=n>0,m=Math.abs(n);
+  if(a<0||b<0||!n)return '';
+  const fac=fmt(10**m),exp=conv(v,to);
+
+  // 1) chart strip
+  const W=60,top=46,H=54;
+  let strip=`<svg class="exsvg" viewBox="0 0 ${W*7} ${top+H+24}" role="img" aria-label="${esc(t.ex1(from,to,m,right).replace(/<[^>]+>/g,''))}">
+    <defs><marker id="ahR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--len)"/></marker>
+    <marker id="ahL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mass)"/></marker></defs>`;
+  cols.forEach((u,i)=>{
+    const cls=i===a?'from':i===b?'to':'',x=i*W;
+    const pre=i===3?t.baseLbl:t.prefixes[i];
+    strip+=`<g class="${cls}"><rect class="cbox" x="${x+3}" y="${top}" width="${W-6}" height="${H}" rx="10"/>
+      <text class="unit" x="${x+W/2}" y="${top+25}" text-anchor="middle">${u}</text>
+      <text class="pre" x="${x+W/2}" y="${top+43}" text-anchor="middle">${pre}</text>
+      ${cls?`<text class="tag" x="${x+W/2}" y="${top+H+18}" text-anchor="middle">${i===a?t.exStart:t.exGoal}</text>`:''}</g>`;
+  });
+  for(let k=0;k<m;k++){
+    const i=a+(right?k:-k),j=i+(right?1:-1),x1=i*W+W/2+(right?6:-6),x2=j*W+W/2+(right?-6:6),mx=(x1+x2)/2;
+    strip+=`<path class="hop ${right?'r':'l'}" d="M${x1} ${top-4} Q${mx} ${top-34} ${x2} ${top-4}" marker-end="url(#${right?'ahR':'ahL'})"/>
+      <text class="hl" x="${mx}" y="${top-24}" text-anchor="middle">${right?'×10':'÷10'}</text>`;
+  }
+  strip+='</svg>';
+
+  // 2) decimal point slide
+  let [ip,fp='']=String(v).split('.');
+  const added=new Set();
+  if(right){while(fp.length<m){fp+='0';added.add(ip.length+fp.length-1)}}
+  else{let pad=0;while(ip.length<m+1){ip='0'+ip;pad++}for(let i=0;i<pad;i++)added.add(i)}
+  const d=(ip+fp).split(''),p0=ip.length,p1=right?p0+m:p0-m;
+  const fade=new Set();
+  for(let i=0;i<p1-1&&d[i]==='0';i++)fade.add(i);
+  for(let i=d.length-1;i>=p1&&d[i]==='0';i--)fade.add(i);
+  const CW=36,PX=14,DT=34,DH=44,w=PX*2+d.length*CW,bx=i=>PX+i*CW;
+  let slide=`<svg class="exsvg" viewBox="0 0 ${w} ${DT+DH+14}" style="max-width:${Math.min(460,w*1.25)}px" aria-hidden="true">`;
+  d.forEach((c,i)=>{slide+=`<g class="dg ${added.has(i)?'add':''} ${fade.has(i)?'fade':''}"><rect x="${bx(i)+3}" y="${DT}" width="${CW-6}" height="${DH}" rx="8"/><text x="${bx(i)+CW/2}" y="${DT+30}" text-anchor="middle">${c}</text></g>`});
+  for(let k=0;k<m;k++){
+    const q=right?p0+k:p0-k,r=right?q+1:q-1,x1=bx(q),x2=bx(r),mx=(x1+x2)/2;
+    slide+=`<path class="hop ${right?'r':'l'}" d="M${x1} ${DT-3} Q${mx} ${DT-26} ${x2+(right?-3:3)} ${DT-5}" marker-end="url(#${right?'ahR':'ahL'})"/>`;
+  }
+  slide+=`<circle class="pt0" cx="${bx(p0)}" cy="${DT+DH-4}" r="4.5"/><circle class="pt1" cx="${bx(p1)}" cy="${DT+DH-4}" r="5.5"/></svg>`;
+  const legend=`<div class="exlegend"><span><i class="o"></i>${t.exLegOld}</span><span><i class="f"></i>${t.exLegNew}</span>${added.size?`<span><i class="z"></i>${t.exLegAdd}</span>`:''}</div>`;
+  const whole=Number.isInteger(v);
+  const step3=right?(whole?t.ex3whole(m,fmt(v).replace(/,/g,'')):t.ex3r(m)):t.ex3l(m);
+
+  // diagnosis of the given answer
+  let diag='';
+  if(ans>0){
+    const k=Math.log10(ans/v),kr=Math.round(k);
+    if(Math.abs(k-kr)<1e-9){
+      if(kr!==0&&Math.sign(kr)!==Math.sign(n))diag=t.diagWrongDir;
+      else if(kr!==n)diag=t.diagCount(Math.abs(kr),m);
+    }else diag=t.diagDigits;
+  }
+
+  return `<div class="ex"><h3>💡 ${t.exTitle}</h3>${diag?`<p class="diag">${diag}</p>`:''}
+    <ol>
+      <li><span class="n">1</span><div><p>${t.ex1(from,to,m,right)}</p>${strip}</div></li>
+      <li><span class="n">2</span><div><p>${right?t.ex2r(fac):t.ex2l(fac)}</p></div></li>
+      <li><span class="n">3</span><div><p>${step3}</p>${slide}${legend}</div></li>
+    </ol>
+    <p class="exres">${fmt(v)} ${from} <span class="x">${right?'×':'÷'} ${fac} =</span> ${fmt(exp)} ${to}</p></div>`;
+}
+
+function chartHTML(){
+  const t=T();
+  const ab=['k','h','da','','d','c','m'];
+  const one=['1,000','100','10','1','0.1','0.01','0.001'];
+  const per=['.001','.01','.1','1','10','100','1,000'];
+  const game=[0,5,6];
+  const up='<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 24 Q50 -8 94 24"/><path d="M84 21 L94 24 L91 14"/></svg>';
+  const dn='<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M94 2 Q50 34 6 2"/><path d="M16 5 L6 2 L9 12"/></svg>';
+  const cols=ab.map((a,i)=>{
+    const base=i===3;
+    const top=t.mnemonic?`<div class="mn"><b>${t.mnemonic[i][0]}</b>${t.mnemonic[i].slice(1)}</div>`:'';
+    const mid=base
+      ?`<div class="px"><span class="bl">${t.baseLbl}</span>${t.baseUnits.map(u=>`<span class="bl">${u}</span>`).join('')}</div>`
+      :`<div class="px"><span class="name">${t.prefixes[i]}-</span><span class="ab">(${a}-)</span></div>`;
+    const eq=base?'1':`1 ${t.prefixes[i].toLowerCase()} = ${one[i]}`;
+    return `<div class="col ${base?'base':''} ${game.includes(i)?'ingame':''}">${top}${mid}
+      <div class="eq">${eq} <small>m/L/g</small></div>
+      <div class="val">${per[i]}${a?' '+a:''}<small> m/L/g</small></div></div>`;
+  }).join('');
+  const arcs=(cls,svg,lbl)=>`<div class="arcs ${cls}" aria-hidden="true"><span></span>${Array(6).fill(`<div class="arc"><span>${lbl}</span>${svg}</div>`).join('')}<span></span></div>`;
+  return `<h2>${t.chartTitle}</h2>
+    <div class="chartscroll"><div class="mc">
+      <p class="dir">${t.chartUp} →</p>
+      ${arcs('up',up,'×10')}
+      <div class="cols">${cols}</div>
+      ${arcs('down',dn,'÷10')}
+      <p class="dir">← ${t.chartDown}</p>
+    </div></div>
+    <p class="chartnote">${t.chartNote}</p>`;
+}
+
+/* ---------- Scratch pad ---------- */
+const padEl=document.getElementById('pad'),paper=document.getElementById('paper'),cv=document.getElementById('padCanvas'),ctx=cv.getContext('2d');
+let padTool='pen',drawing=null,undoStack=[],lastFocus=null;
+function padLabels(){
+  const t=T();
+  document.getElementById('padTitle').textContent=t.pad;
+  [['tPen',t.pencil],['tEraser',t.eraser],['tUndo',t.undo],['tClear',t.clearAll],['tClose',t.done]].forEach(([id,l])=>document.getElementById(id).querySelector('span').textContent=l);
+  let p='';
+  if(S&&S.card&&S.phase==='choose'){
+    const val=`${fmt(shown(S.card))} ${S.card.unit}`;
+    p=S.sel!==null?t.convert(val,BOARD[S.sel]).replace(/:$/,''):t.yourCard(val);
+  }
+  document.getElementById('padProb').innerHTML=p;
+  document.getElementById('tUndo').disabled=!undoStack.length;
+}
+function padResize(){
+  const dpr=window.devicePixelRatio||1,r=paper.getBoundingClientRect();
+  const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
+  if(cv.width===w&&cv.height===h)return;
+  let old=null;
+  if(cv.width>1&&cv.height>1){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0)}
+  cv.width=w;cv.height=h;
+  if(old)ctx.drawImage(old,0,0);
+}
+function padOpen(){
+  lastFocus=document.activeElement;
+  padEl.hidden=false;padLabels();padResize();
+  document.getElementById(padTool==='pen'?'tPen':'tEraser').focus();
+}
+function padClose(){
+  if(padEl.hidden)return;
+  padEl.hidden=true;
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+}
+function padSetTool(v){
+  padTool=v;
+  document.getElementById('tPen').classList.toggle('on',v==='pen');
+  document.getElementById('tEraser').classList.toggle('on',v==='eraser');
+  document.getElementById('tPen').setAttribute('aria-pressed',v==='pen');
+  document.getElementById('tEraser').setAttribute('aria-pressed',v==='eraser');
+  paper.classList.toggle('erasing',v==='eraser');
+}
+function pushUndo(){
+  try{undoStack.push(ctx.getImageData(0,0,cv.width,cv.height));if(undoStack.length>25)undoStack.shift()}catch(e){}
+  document.getElementById('tUndo').disabled=false;
+}
+function padUndo(){
+  const img=undoStack.pop();if(!img)return;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(img.width===cv.width&&img.height===cv.height)ctx.putImageData(img,0,0);
+  else{const tmp=document.createElement('canvas');tmp.width=img.width;tmp.height=img.height;tmp.getContext('2d').putImageData(img,0,0);ctx.drawImage(tmp,0,0)}
+  document.getElementById('tUndo').disabled=!undoStack.length;
+}
+function padClear(){pushUndo();ctx.clearRect(0,0,cv.width,cv.height)}
+function pt(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return{x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k}}
+function styleStroke(){
+  const dpr=window.devicePixelRatio||1;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  if(padTool==='eraser'){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=28*dpr}
+  else{ctx.globalCompositeOperation='source-over';ctx.strokeStyle='#1d2433';ctx.lineWidth=3*dpr}
+}
+cv.addEventListener('pointerdown',e=>{
+  if(e.button!==0&&e.pointerType==='mouse')return;
+  e.preventDefault();cv.setPointerCapture(e.pointerId);
+  pushUndo();styleStroke();
+  const p=pt(e);drawing={id:e.pointerId,last:p,mid:p};
+  ctx.beginPath();ctx.arc(p.x,p.y,ctx.lineWidth/2,0,Math.PI*2);
+  ctx.fillStyle=padTool==='eraser'?'#000':'#1d2433';ctx.fill();
+});
+cv.addEventListener('pointermove',e=>{
+  if(!drawing||e.pointerId!==drawing.id)return;
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs){
+    const p=pt(ev),m={x:(drawing.last.x+p.x)/2,y:(drawing.last.y+p.y)/2};
+    ctx.beginPath();ctx.moveTo(drawing.mid.x,drawing.mid.y);ctx.quadraticCurveTo(drawing.last.x,drawing.last.y,m.x,m.y);ctx.stroke();
+    drawing.last=p;drawing.mid=m;
+  }
+});
+const endStroke=e=>{if(drawing&&e.pointerId===drawing.id){const p=drawing.last;ctx.beginPath();ctx.moveTo(drawing.mid.x,drawing.mid.y);ctx.lineTo(p.x,p.y);ctx.stroke();drawing=null}};
+cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);
+padEl.addEventListener('click',e=>{if(e.target===padEl)padClose()});
+window.addEventListener('resize',()=>{if(!padEl.hidden)padResize()});
+padSetTool('pen');padLabels();
+
 render();
 </script>
 </body>
